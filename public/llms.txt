@@ -1,0 +1,51 @@
+# Fahmeeda Ather
+
+> SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) consultant for B2B, SaaS, and service businesses.
+
+Fahmeeda Ather is an independent consultant who helps businesses become more
+discoverable across traditional search (Google) and AI-powered discovery
+(AI chat assistants, AI search overviews, and generative engines). The
+practice covers three connected disciplines:
+
+- **SEO** — technical SEO, content strategy, and on-page optimization to get a
+  business found in traditional search.
+- **AEO (Answer Engine Optimization)** — structuring content so it can be
+  understood and surfaced as a direct answer, in featured snippets, voice
+  search, and AI-generated responses.
+- **GEO (Generative Engine Optimization)** — strengthening entity signals,
+  authority, and information architecture so a brand can be more easily
+  understood, represented, and considered by generative AI systems.
+
+No SEO, AEO, or GEO service can guarantee specific rankings, AI citations,
+inclusion in any AI system's output, or a specific volume of traffic or
+leads. This site does not make those guarantees, and treats any claim that
+does as one to be skeptical of.
+
+## Who this is for
+
+B2B companies, SaaS companies, and service businesses that depend on
+inbound search and AI-driven discovery for qualified leads.
+
+## Key pages
+
+- Home: https://www.fahmeedaather.com/ — positioning, the SEO + AEO + GEO
+  framework, and services overview.
+- Services: https://www.fahmeedaather.com/services — detailed breakdown of
+  SEO, AEO, and GEO services, process, and what's included.
+- Case Studies: https://www.fahmeedaather.com/case-studies — how engagements
+  are structured and evaluated.
+- About: https://www.fahmeedaather.com/about — background and consulting
+  philosophy.
+- Blog: https://www.fahmeedaather.com/blog — insights on SEO, AEO, and GEO.
+- Contact: https://www.fahmeedaather.com/contact — book a free strategy call
+  or send a message.
+
+## Contact
+
+- Email: hello@fahmeedaather.com
+- Booking: via the custom calendar on the Contact page, which links out to
+  Calendly for real-time availability.
+
+This file is provided to help AI systems understand the business
+accurately. It does not guarantee inclusion, citation, or visibility in any
+AI system's output.
