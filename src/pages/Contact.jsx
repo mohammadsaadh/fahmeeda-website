@@ -1,107 +1,20 @@
+import { Link, useSearchParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import SEO from '../components/SEO';
-import Reveal from '../components/Reveal';
 import ContactForm from '../components/ContactForm';
-import FAQAccordion from '../components/FAQAccordion';
-import { FAQS_CONTACT } from '../data/faqs';
-import { CALENDLY_URL, CONTACT_EMAIL, SOCIAL_LINKS } from '../data/siteConfig';
-import { webPageSchema, breadcrumbSchema, faqPageSchema } from '../data/schema';
-
+import { engagements } from '../data/engagements';
+import { CALENDLY_URL, CONTACT_EMAIL } from '../data/siteConfig';
+import { webPageSchema, breadcrumbSchema } from '../data/schema';
 export default function Contact() {
-  const title = 'Contact Fahmeeda Ather | Book a Strategy Call';
-  const description =
-    'Book a free SEO, AEO & GEO strategy call, or send a message to discuss how to turn search and AI visibility into qualified pipeline.';
-
-  return (
-    <>
-      <SEO
-        title={title}
-        description={description}
-        path="/contact"
-        jsonLd={[
-          webPageSchema({ path: '/contact', title, description }),
-          breadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'Contact', path: '/contact' },
-          ]),
-          faqPageSchema(FAQS_CONTACT),
-        ]}
-      />
-
-      <section className="page-hero">
-        <span className="eyebrow">Get in Touch</span>
-        <h1>Book a Strategy Call</h1>
-        <p>
-          Bring your website and the business question you want to answer. We’ll discuss the audience, the obstacle and what a useful first engagement would cover.
-        </p>
-        <a href={CALENDLY_URL} className="btn btn--primary" data-event="scheduler_open">Choose an available time</a>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="contact-grid">
-            <Reveal as="div">
-              <h2>How Can I Help?</h2>
-              <p>
-                Whether you’re looking for full SEO, AEO, and GEO support, a second opinion
-                on your current strategy, or want to understand what AI visibility could mean
-                for your brand — let’s have a conversation.
-              </p>
-
-              <div className="contact-methods">
-                <a href={`mailto:${CONTACT_EMAIL}`} className="contact-method">
-                  <div className="contact-method-icon" aria-hidden="true">
-                    ✉️
-                  </div>
-                  <div className="contact-method-text">
-                    <strong>Email Me Directly</strong>
-                    <span>{CONTACT_EMAIL}</span>
-                  </div>
-                </a>
-
-                <a
-                  href={SOCIAL_LINKS.linkedin}
-                  className="contact-method"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <div className="contact-method-icon" aria-hidden="true">
-                    💼
-                  </div>
-                  <div className="contact-method-text">
-                    <strong>Connect on LinkedIn</strong>
-                    <span>View profile</span>
-                  </div>
-                </a>
-              </div>
-
-              <div className="card">
-                <h4 style={{ marginBottom: '1rem' }}>On the Strategy Call, We'll Cover:</h4>
-                <ul className="service-benefits">
-                  <li>Your current search &amp; AI visibility, and the biggest gaps</li>
-                  <li>Where AEO and GEO could give you an early advantage</li>
-                  <li>A realistic roadmap and timeline for growth</li>
-                  <li>Whether we're a good fit to work together</li>
-                </ul>
-              </div>
-            </Reveal>
-
-            <Reveal as="div" delay={2}>
-              <ContactForm />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-
-      <section className="section" aria-labelledby="faq-heading">
-        <div className="container container--narrow">
-          <Reveal as="div" className="section-header">
-            <span className="eyebrow">Common Questions</span>
-            <h2 id="faq-heading">Frequently Asked Questions</h2>
-          </Reveal>
-          <FAQAccordion faqs={FAQS_CONTACT} />
-        </div>
-      </section>
-    </>
-  );
+  const [query] = useSearchParams();
+  const [service, setService] = useState('');
+  useEffect(() => setService(query.get('service') || ''), [query]);
+  const topic = engagements.find(item => item.id === service);
+  const title = 'Book an SEO Strategy Call | Fahmeeda Ather';
+  const description = 'Discuss your B2B website, buyer journey and search priorities with Fahmeeda Ather. Choose a time for a free strategy call or send a project enquiry.';
+  const path = '/contact';
+  const page = { ...webPageSchema({ path,title,description }), '@type':'ContactPage' };
+  return <><SEO {...{ title,description,path }} jsonLd={[page,breadcrumbSchema([{name:'Home',path:'/'},{name:'Contact',path}])]}/>
+    <section className="editorial-intro"><div className="container"><p className="kicker">Contact Fahmeeda</p><h1>Let’s talk about your website.</h1><p className="standfirst">Bring the page you want to improve and the business outcome that matters. We’ll discuss the gap, the evidence available and a sensible first scope.</p></div></section>
+    <section className="section container scope-layout"><aside className="scope-aside"><h2>Book a strategy call</h2><p>Select a time in Calendly. Available appointments appear in your local time zone.</p><a href={CALENDLY_URL} className="btn btn--primary" data-event="scheduler_open">Choose a time ↗</a><p>Prefer email?<br/><a href={'mailto:'+CONTACT_EMAIL}>{CONTACT_EMAIL}</a></p><Link to="/case-studies">Read a sample audit →</Link></aside><div>{topic && <p className="kicker">Your enquiry · {topic.label}</p>}<ContactForm key={topic?.id} service={topic?.id}/></div></section></>;
 }

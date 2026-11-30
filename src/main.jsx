@@ -5,6 +5,8 @@ import { HelmetProvider } from 'react-helmet-async'
 import App from './App.jsx'
 import './index.css'
 
+window.dataLayer ??= [];
+
 const app = (
   <React.StrictMode>
     <HelmetProvider>

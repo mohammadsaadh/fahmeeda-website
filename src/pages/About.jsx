@@ -8,7 +8,7 @@ export default function Page() {
   const description = "Learn how Fahmeeda Ather approaches technical SEO, buyer questions and AI search visibility, from an initial diagnosis through to measurement.";
   return (
     <>
-      <SEO {...{ path, title, description }} jsonLd={[webPageSchema({ path, title, description }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: "About Fahmeeda", path }]), personSchema]} />
+      <SEO {...{ path, title, description }} jsonLd={[{ ...webPageSchema({ path, title, description }), '@type':'ProfilePage', mainEntity:{ '@id':personSchema['@id'] } }, breadcrumbSchema([{ name: 'Home', path: '/' }, { name: "About Fahmeeda", path }]), personSchema]} />
       <section className="editorial-intro"><div className="container">
         <p className="kicker">About Fahmeeda</p><h1>I start with the decision your buyer needs to make.</h1><p className="standfirst">I’m Fahmeeda Ather, an independent search consultant working with B2B, SaaS and service businesses.</p>
         

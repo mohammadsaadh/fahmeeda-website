@@ -8,7 +8,7 @@ export default function Page() {
   const description = "Practical guidance for B2B teams on diagnosing low enquiry rates, reviewing JavaScript rendering and measuring AI search visibility with clear limits.";
   return (
     <>
-      <SEO {...{ path, title, description }} jsonLd={[webPageSchema({ path, title, description }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: "Field notes", path }])]} />
+      <SEO {...{ path, title, description }} jsonLd={[{ ...webPageSchema({ path, title, description }), '@type':'CollectionPage' }, breadcrumbSchema([{ name: 'Home', path: '/' }, { name: "Field notes", path }])]} />
       <section className="editorial-intro"><div className="container">
         <p className="kicker">Field notes</p><h1>Field notes for teams that rely on search.</h1><p className="standfirst">Three checks to use when reviewing search performance with your marketing and development teams.</p>
         

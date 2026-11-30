@@ -9,7 +9,6 @@ export const personSchema = {
   '@id': `${SITE_URL}/#person`,
   name: 'Fahmeeda Ather',
   url: SITE_URL,
-  image: `${SITE_URL}/images/favicon.png`,
   jobTitle: 'SEO, AEO & GEO Consultant',
   description:
     'Fahmeeda Ather is an SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) consultant helping B2B, SaaS, and service businesses turn search and AI visibility into qualified pipeline.',
@@ -29,7 +28,6 @@ export const professionalServiceSchema = {
   '@id': `${SITE_URL}/#professional-service`,
   name: 'Fahmeeda Ather — SEO, AEO & GEO Consulting',
   url: SITE_URL,
-  image: `${SITE_URL}/images/favicon.png`,
   description:
     'SEO, AEO, and GEO consulting for B2B, SaaS, and service businesses that want stronger visibility across Google and AI-powered discovery.',
   areaServed: 'Worldwide',

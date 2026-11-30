@@ -16,7 +16,14 @@ for (const path of [...pages, '/404']) {
   assert(title && !titles.has(title) && description && !descriptions.has(description), path);
   titles.add(title);
   descriptions.add(description);
-  assert(head.includes('rel="canonical"'), path);
+  const canonical = 'https://www.fahmeedaather.com' + (path === '/' ? '' : path);
+  assert(head.includes('rel="canonical" href="' + canonical + '"'), path);
+  const schemas = [...head.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+  if (path !== '/404') assert(schemas.some(item => item['@type'] && item['@context']), path);
+  if (path.startsWith('/services/')) assert(schemas.some(item => item['@type'] === 'Service' && item.url === canonical), path);
+  for (const match of html.matchAll(/href="(\/[^"?#]*)(?:[?#][^"]*)?"/g)) {
+    assert(pages.includes(match[1]), 'Unknown internal page ' + match[1] + ' on ' + path);
+  }
   const file = path === '/404' ? 'dist/404.html' : join('dist', path, 'index.html');
   const document = template.replace(/<title[^>]*>[\s\S]*?<\/title>/, () => head)
     .replace('<div id="root"></div>', () => '<div id="root">' + html + '</div>');
