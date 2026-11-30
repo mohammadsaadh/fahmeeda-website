@@ -7,7 +7,7 @@ export default function CTASection({
   text,
   primaryLabel = 'Book a Strategy Call',
   primaryTo = '/contact',
-  secondaryLabel = 'See Case Studies',
+  secondaryLabel = 'Read the sample audit',
   secondaryTo = '/case-studies',
 }) {
   return (

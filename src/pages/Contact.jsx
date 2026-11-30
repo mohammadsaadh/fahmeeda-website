@@ -1,10 +1,9 @@
 import SEO from '../components/SEO';
 import Reveal from '../components/Reveal';
-import CustomCalendar from '../components/CustomCalendar';
 import ContactForm from '../components/ContactForm';
 import FAQAccordion from '../components/FAQAccordion';
 import { FAQS_CONTACT } from '../data/faqs';
-import { CONTACT_EMAIL, SOCIAL_LINKS } from '../data/siteConfig';
+import { CALENDLY_URL, CONTACT_EMAIL, SOCIAL_LINKS } from '../data/siteConfig';
 import { webPageSchema, breadcrumbSchema, faqPageSchema } from '../data/schema';
 
 export default function Contact() {
@@ -32,9 +31,9 @@ export default function Contact() {
         <span className="eyebrow">Get in Touch</span>
         <h1>Book a Strategy Call</h1>
         <p>
-          Book a free strategy call or send a message. No sales pressure — just a genuine
-          conversation about what\u2019s possible for your business.
+          Bring your website and the business question you want to answer. We’ll discuss the audience, the obstacle and what a useful first engagement would cover.
         </p>
+        <a href={CALENDLY_URL} className="btn btn--primary" data-event="scheduler_open">Choose an available time</a>
       </section>
 
       <section className="section">
@@ -43,9 +42,9 @@ export default function Contact() {
             <Reveal as="div">
               <h2>How Can I Help?</h2>
               <p>
-                Whether you\u2019re looking for full SEO, AEO, and GEO support, a second opinion
+                Whether you’re looking for full SEO, AEO, and GEO support, a second opinion
                 on your current strategy, or want to understand what AI visibility could mean
-                for your brand — let\u2019s have a conversation.
+                for your brand — let’s have a conversation.
               </p>
 
               <div className="contact-methods">
@@ -93,22 +92,6 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="section section--soft" aria-labelledby="cal-section">
-        <div className="container container--narrow">
-          <Reveal as="div" className="section-header">
-            <span className="eyebrow">Book a Call</span>
-            <h2 id="cal-section">Select a Date to Continue to Booking</h2>
-            <p>
-              Choose a date below. You\u2019ll be taken to Calendly to pick an exact time — that\u2019s
-              where real-time availability is shown.
-            </p>
-          </Reveal>
-
-          <Reveal as="div">
-            <CustomCalendar />
-          </Reveal>
-        </div>
-      </section>
 
       <section className="section" aria-labelledby="faq-heading">
         <div className="container container--narrow">

@@ -6,7 +6,7 @@ import { SERVICES } from '../data/services';
 import { webPageSchema, breadcrumbSchema } from '../data/schema';
 
 export default function Services() {
-  const title = 'SEO, AEO & GEO Services for B2B, SaaS & Service Businesses';
+  const title = 'Technical SEO, AEO & GEO Services | Fahmeeda Ather';
   const description =
     'SEO, Answer Engine Optimization, and Generative Engine Optimization services designed around one outcome: qualified pipeline for B2B, SaaS, and service businesses.';
 
@@ -27,8 +27,8 @@ export default function Services() {
 
       <section className="page-hero">
         <span className="eyebrow">What I Offer</span>
-        <h1>Services Built to Generate Qualified Pipeline</h1>
-        <p>Focused engagements designed around your buyers — not a generic list of SEO tasks.</p>
+        <h1>Search consulting for B2B growth teams</h1>
+        <p>Start with a search and enquiry audit. Receive an annotated review of priority pages, a ranked implementation plan and a measurement brief for your team. Scope and timing are agreed on the strategy call.</p>
       </section>
 
       {SERVICES.map((service, index) => (

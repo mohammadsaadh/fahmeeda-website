@@ -2,8 +2,8 @@
 // intentionally not listed here.
 export const NAV_LINKS = [
   { label: 'Services', to: '/services' },
-  { label: 'Case Studies', to: '/case-studies' },
-  { label: 'Blog', to: '/blog' },
+  { label: 'Sample audit', to: '/case-studies' },
+  { label: 'Field notes', to: '/blog' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];

@@ -30,7 +30,6 @@ export const professionalServiceSchema = {
   name: 'Fahmeeda Ather — SEO, AEO & GEO Consulting',
   url: SITE_URL,
   image: `${SITE_URL}/images/favicon.png`,
-  priceRange: '$$',
   description:
     'SEO, AEO, and GEO consulting for B2B, SaaS, and service businesses that want stronger visibility across Google and AI-powered discovery.',
   areaServed: 'Worldwide',

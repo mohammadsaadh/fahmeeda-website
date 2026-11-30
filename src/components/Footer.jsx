@@ -50,8 +50,8 @@ export default function Footer() {
             <h4>Company</h4>
             <div className="footer-links">
               <Link to="/about">About Fahmeeda</Link>
-              <Link to="/case-studies">Case Studies</Link>
-              <Link to="/blog">Blog</Link>
+              <Link to="/case-studies">Sample audit</Link>
+              <Link to="/blog">Field notes</Link>
               <Link to="/contact">Contact</Link>
             </div>
           </div>

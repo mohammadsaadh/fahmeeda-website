@@ -54,6 +54,7 @@ export default function ContactForm() {
       await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form, {
         publicKey: EMAILJS_PUBLIC_KEY,
       });
+      window.dataLayer?.push({ event: 'enquiry_sent', form_name: 'consulting_enquiry' });
       setStatus('success');
       form.reset();
     } catch (err) {
