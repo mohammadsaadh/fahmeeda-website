@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from '../data/siteConfig';
+import { SITE_URL, SITE_NAME } from '../data/siteConfig';
 
 /**
  * Per-page technical SEO: unique title, description, canonical, robots,
@@ -10,7 +10,7 @@ export default function SEO({
   title,
   description,
   path = '/',
-  image = DEFAULT_OG_IMAGE,
+  image,
   noindex = false,
   jsonLd,
 }) {
@@ -33,14 +33,14 @@ export default function SEO({
       <meta property="og:url" content={canonical} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={image} />
+      {image && <meta property="og:image" content={image} />}
       <meta property="og:locale" content="en_IN" />
 
       {/* Twitter / X */}
-      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={image} />
+      {image && <meta name="twitter:image" content={image} />}
 
       {schemas.map((schema, i) => (
         <script key={i} type="application/ld+json">

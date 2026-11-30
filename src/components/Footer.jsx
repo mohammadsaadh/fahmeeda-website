@@ -40,9 +40,9 @@ export default function Footer() {
           <div className="footer-col">
             <h4>Services</h4>
             <div className="footer-links">
-              <Link to="/services#seo">SEO Strategy</Link>
-              <Link to="/services#aeo">Answer Engine Optimization</Link>
-              <Link to="/services#geo">Generative Engine Optimization</Link>
+              <Link to="/services/technical-seo">SEO Strategy</Link>
+              <Link to="/services/answer-engine-optimization">Answer Engine Optimization</Link>
+              <Link to="/services/ai-search-visibility">Generative Engine Optimization</Link>
             </div>
           </div>
 
@@ -50,8 +50,8 @@ export default function Footer() {
             <h4>Company</h4>
             <div className="footer-links">
               <Link to="/about">About Fahmeeda</Link>
-              <Link to="/case-studies">Case Studies</Link>
-              <Link to="/blog">Blog</Link>
+              <Link to="/case-studies">Sample audit</Link>
+              <Link to="/blog">Field notes</Link>
               <Link to="/contact">Contact</Link>
             </div>
           </div>

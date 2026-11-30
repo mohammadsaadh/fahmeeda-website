@@ -14,7 +14,7 @@ const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-export default function ContactForm() {
+export default function ContactForm({ service = "" }) {
   const formRef = useRef(null);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
@@ -54,6 +54,7 @@ export default function ContactForm() {
       await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form, {
         publicKey: EMAILJS_PUBLIC_KEY,
       });
+      window.dataLayer?.push({ event: 'enquiry_sent', form_name: 'consulting_enquiry' });
       setStatus('success');
       form.reset();
     } catch (err) {
@@ -118,7 +119,7 @@ export default function ContactForm() {
 
         <div className="form-group">
           <label htmlFor="contact_service">What Are You Looking For?</label>
-          <select id="contact_service" name="contact_service" defaultValue="">
+          <select id="contact_service" name="contact_service" defaultValue={service}>
             {SERVICE_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value} disabled={opt.disabled}>
                 {opt.label}

@@ -1,109 +1,30 @@
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import SEO from '../components/SEO';
-import Reveal from '../components/Reveal';
-import CTASection from '../components/CTASection';
-import { SERVICES } from '../data/services';
-import { webPageSchema, breadcrumbSchema } from '../data/schema';
+import { engagements } from '../data/engagements';
+import { SITE_URL } from '../data/siteConfig';
+import { webPageSchema, breadcrumbSchema, personSchema } from '../data/schema';
+import NotFound from './NotFound';
 
 export default function Services() {
-  const title = 'SEO, AEO & GEO Services for B2B, SaaS & Service Businesses';
-  const description =
-    'SEO, Answer Engine Optimization, and Generative Engine Optimization services designed around one outcome: qualified pipeline for B2B, SaaS, and service businesses.';
-
-  return (
-    <>
-      <SEO
-        title={title}
-        description={description}
-        path="/services"
-        jsonLd={[
-          webPageSchema({ path: '/services', title, description }),
-          breadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'Services', path: '/services' },
-          ]),
-        ]}
-      />
-
-      <section className="page-hero">
-        <span className="eyebrow">What I Offer</span>
-        <h1>Services Built to Generate Qualified Pipeline</h1>
-        <p>Focused engagements designed around your buyers — not a generic list of SEO tasks.</p>
-      </section>
-
-      {SERVICES.map((service, index) => (
-        <section
-          className="service-detail"
-          id={service.id}
-          aria-labelledby={`${service.id}-heading`}
-          key={service.id}
-        >
-          <div className="container">
-            <div className={`service-detail-grid${index % 2 === 1 ? ' reversed' : ''}`}>
-              <div>
-                <div className="service-detail-icon-wrap" aria-hidden="true">
-                  {service.icon}
-                </div>
-                <h2 id={`${service.id}-heading`}>{service.name}</h2>
-                <p>{service.problem}</p>
-                <p>{service.solution}</p>
-
-                <h3 style={{ marginBottom: '1.25rem', fontSize: 'var(--text-xl)' }}>Process</h3>
-                <div className="process-list">
-                  {service.process.map((step, i) => (
-                    <div className="process-item" key={step.title}>
-                      <div className="process-num">{i + 1}</div>
-                      <div className="process-text">
-                        <strong>{step.title}</strong>
-                        <span>{step.text}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <Link to="/contact" className="btn btn--primary">
-                  Talk About {service.shortName} →
-                </Link>
-              </div>
-
-              <div>
-                <Reveal as="div" className="card" style={{ marginBottom: '1.5rem' }}>
-                  <h4 style={{ marginBottom: '1rem' }}>What's Included</h4>
-                  <ul className="service-benefits">
-                    {service.included.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </Reveal>
-
-                <Reveal
-                  as="div"
-                  className="card"
-                  style={{ background: 'rgba(11,87,208,0.04)', borderColor: 'rgba(11,87,208,0.15)' }}
-                >
-                  <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)', margin: 0 }}>
-                    <strong style={{ color: 'var(--color-accent)' }}>Best for:</strong> {service.bestFor}
-                  </p>
-                </Reveal>
-
-                {service.note && (
-                  <Reveal as="div" className="card" style={{ marginTop: '1.5rem' }}>
-                    <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)', margin: 0 }}>
-                      {service.note}
-                    </p>
-                  </Reveal>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-      ))}
-
-      <CTASection
-        eyebrow="Not Sure Where to Start?"
-        title="Not Sure Which Service Is Right for You?"
-        text="Book a free strategy call. We'll look at your current visibility together and figure out the right starting point."
-      />
-    </>
-  );
+  const { slug } = useParams();
+  const item = engagements.find(service => service.slug === slug);
+  if (slug && !item) return <NotFound />;
+  const path = item ? '/services/' + item.slug : '/services';
+  const title = item?.title || 'SEO, AEO & AI Visibility Consulting Services | Fahmeeda Ather';
+  const description = item?.description || 'Compare three consulting engagements for B2B teams. Explore the inputs, deliverables and measurement plan for technical SEO, answer-led content and AI visibility.';
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }];
+  if (item) crumbs.push({ name: item.label, path });
+  const schemas = [webPageSchema({ path, title, description }), breadcrumbSchema(crumbs)];
+  if (item) schemas.push(personSchema, { '@context':'https://schema.org', '@type':'Service', '@id':SITE_URL + path + '#service', url:SITE_URL + path, name:item.label, serviceType:item.label, description:item.description, provider:{ '@id':personSchema['@id'] } });
+  return <><SEO {...{path, title, description}} jsonLd={schemas}/>
+    <section className="editorial-intro"><div className="container">
+      <p className="kicker">{item ? <Link to="/services">Consulting services / {item.label}</Link> : 'Consulting services'}</p>
+      <h1>{item?.headline || 'Choose the problem you need to solve.'}</h1>
+      <p className="standfirst">{item?.fit || 'Start with the business decision. Each engagement defines the evidence to gather, what your team receives and how to judge the work.'}</p>
+    </div></section>
+    {item ? <div className="container scope-layout section"><aside className="scope-aside"><h2>{item.label}</h2><p>Discuss your goals and confirm scope on a free strategy call.</p><Link to={'/contact?service=' + item.id} className="btn btn--primary">Discuss this engagement</Link></aside>
+      <dl className="scope-list">{[['What to bring',item.evidence],['What I review',item.work],['What you receive',item.deliverable],['How to measure it',item.measure]].map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl></div>
+    : <div className="section container practice-list">{engagements.map(service=><article key={service.slug} id={service.id}><h2><Link to={'/services/'+service.slug}>{service.label}</Link></h2><p>{service.fit}</p><Link className="text-link" to={'/services/'+service.slug}>See scope and deliverables →</Link></article>)}</div>}
+    <div className="sample-band"><div className="container"><h2>See the approach in practice.</h2><Link to="/case-studies">Read the booking-flow audit →</Link></div></div>
+  </>;
 }
